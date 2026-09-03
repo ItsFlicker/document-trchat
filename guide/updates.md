@@ -1,11 +1,23 @@
 # 更新日志
 
 ## VERSION 2.0
+- #### 2.5.2 (2026.9.3)
+  - 完善反刷屏
+  - `Anti-Repeat` 新增 `Compare-All` 选项: 为 `true` 时对一个周期内的所有消息进行相似度检测 (更严格), 为 `false` 时仅检测相邻两条消息
+  - 优化 `Anti-Duplicate-Phrase` 重复词组检测算法 (剪枝优化)
+  - 升级 TabooLib
+
+- #### 2.5.1 (2026.9.1)
+  - 重构反刷屏配置: 原 `Chat.Anti-Repeat` 迁移至 `Chat.Interception` 分组, 新增多种消息拦截策略
+    - `Anti-Repeat` 内容相似度防刷屏 (`Similarity` / `Max-Per-Period` / `Period`)
+    - `Anti-High-frequency` 消息发送频率限制 (`Max-Per-Period` / `Period`)
+    - `Anti-Duplicate-Phrase` 句内连续重复词组检测 (`Max-Repeat` / `Whitelist`)
+  - 新增绕过权限节点: `trchat.bypass.repeat`, `trchat.bypass.duplicate`, `trchat.bypass.highfrequency`
+  - 新增语言消息: `General-Too-Frequent`, `General-Too-Duplicate`
+
 - #### 2.5.0 (2026.8.20)
   - 新增 `Options.Disabled-Worlds` 配置, 在指定世界禁用 TrChat 的聊天处理 (世界名支持正则, 完全匹配, 重载后生效)
-  - 修复@功能: @提示不再无条件发送, 只有真正收到 (能看到) 该消息且被@的玩家才会收到提示 (修复@被屏蔽/禁言玩家仍收到提示的问题)
-  - @提示现在同样适用于私聊和跨服场景 (跨服转发时会携带被@的玩家信息)
-  - DiscordSRV 转发渲染不再产生游戏内@提示
+  - 修复@功能: @提示不再无条件发送, 只有真正收到 (能看到) 该消息且被@的玩家才会收到提示
 
 - #### 2.4.14 (2026.8.20)
   - 新增 `special-chars.yml` 配置文件, 自定义特定字符 (如Emoji) 的默认颜色

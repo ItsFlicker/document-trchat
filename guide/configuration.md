@@ -72,8 +72,31 @@ Redis:
 
 # 聊天功能
 Chat:
-  # 内容相似度防刷屏 (设为0禁用)
-  Anti-Repeat: 0.85
+  # 消息拦截 (2.5.1+)
+  Interception:
+    # 内容相似度防刷屏
+    Anti-Repeat:
+      # 相似度阈值 (0-1), 超过则按相似消息处理
+      Similarity: 0.85
+      # 每个周期内 (Period) 允许发送的相似消息最大条数, 0 表示完全禁止连续发送相似消息
+      Max-Per-Period: 0
+      # 计数周期
+      Period: '1m'
+      # 是否检测周期内所有消息的相似度: true 检测周期内所有消息 (更严格); false 仅检测相邻两条消息 (2.5.2+)
+      Compare-All: false
+    # 消息发送频率限制
+    Anti-High-frequency:
+      # 每个周期内 (Period) 允许发送的消息最大条数, 0 表示无消息发送频率限制
+      Max-Per-Period: 0
+      # 计数周期
+      Period: '1m'
+    # 句内连续重复词组检测
+    Anti-Duplicate-Phrase:
+      # 句内连续重复词组允许的最大次数, 超过则拦截, 0 表示禁用此检测
+      # 例如填2时: 发送"加我微信加我微信"放行, "加我微信加我微信加我微信"拦截
+      Max-Repeat: 0
+      # 词组白名单, 其中的词组无论连续重复多少次都不拦截
+      Whitelist: ['哈', '6', '?', '？', '!', '！']
   # 聊天间隔冷却
   Cooldown: '2.0s'
   # 最大聊天长度
@@ -112,6 +135,27 @@ MiniMessage:
   # 开启后频道文件中的text将使用MiniMessage解析
   Text: false
 ```
+
+## 消息拦截 (Chat.Interception)
+
+> 版本要求: 2.5.1+
+
+`settings.yml` -> `Chat.Interception` 分组用于防止刷屏, 包含三种独立的消息拦截策略 (2.5.1+):
+
+| 分组 | 说明 | 相关配置 |
+| --- | --- | --- |
+| `Anti-Repeat` | 内容相似度防刷屏 | `Similarity` `Max-Per-Period` `Period` `Compare-All` |
+| `Anti-High-frequency` | 消息发送频率限制 | `Max-Per-Period` `Period` |
+| `Anti-Duplicate-Phrase` | 句内连续重复词组检测 | `Max-Repeat` `Whitelist` |
+
+::: tip
+拥有以下权限的玩家可绕过对应的拦截 (其余消息拦截均不生效):
+
+* `trchat.bypass.repeat` - 绕过相似度防刷屏
+* `trchat.bypass.duplicate` - 绕过连续重复词组检测
+* `trchat.bypass.highfrequency` - 绕过消息发送频率限制
+* `trchat.bypass.chatcd` - 绕过聊天间隔冷却
+:::
 
 ## MiniMessage
 
