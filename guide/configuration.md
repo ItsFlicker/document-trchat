@@ -37,6 +37,13 @@ Options:
   # 在这些世界禁用聊天监听器，世界名支持正则（完全匹配）
   # 示例: ['world', 'lobby', 'minigame_.*']
   Disabled-Worlds: []
+  # 本服名称，作为跨服消息来源标识；留空则使用 server-port
+  Server-Name: ''
+  # 开启后，接收其他子服消息需要 <Server-Permission-Prefix><来源名称或端口> 权限
+  # 来源子服自身的消息不受此限制，详见 跨服功能
+  Receive-Server-Permission: false
+  # 来源子服权限前缀，可自定义，例如 trchat.server.
+  Server-Permission-Prefix: 'trchat.server.'
 
 # 默认频道
 Channel:
@@ -206,8 +213,13 @@ Local:
   - shit
 # 匹配时忽略的标点符号
 Ignored-Punctuations: ['!','.',',','#','$','%','&','*','(',')','|','?','/','@','"','\',';','[',']','{','}','+','~','-','_','=','^','<','>',' ','　','！','。','，','￥','（','）','？','、','“','‘','；','【','】','——','……','《','》','\\', '`']
-# 敏感词白名单 (WIP)
+# 敏感词白名单
 WhiteList: ['has been']
-# 替换成的内容 (WIP)
+# 替换成的内容
 Replacement: '*'
 ```
+
+* `WhiteList`: 白名单短语，命中短语内的字符不会被敏感词过滤替换。例如加入 `has been` 后，`has been` 不会被 `sb` 规则误伤；`has been sb` 仍会只替换后面的 `sb`。白名单允许字符间出现 `Ignored-Punctuations` 中的符号。
+* `Ignored-Punctuations`: 匹配时忽略的符号。本地词库中包含这些符号时仍能命中，例如词库写入 `@$$` 后，玩家输入 `@$$` 会被替换。
+* `Replacement`: 替换字符，仅支持单个字符。
+* 修改后执行 `/trchat reload` 生效。
