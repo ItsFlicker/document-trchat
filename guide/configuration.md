@@ -143,7 +143,7 @@ Simple-Component:
 
 # MiniMessage
 MiniMessage:
-  # 开启后频道文件中的text将使用MiniMessage解析
+  # 开启后频道文件中的text将使用MiniMessage解析 (兼容旧颜色格式)
   Text: false
 ```
 
@@ -173,7 +173,9 @@ MiniMessage:
 MiniMessage 是 Adventure 提供的富文本格式, 支持更丰富的颜色、渐变、装饰等语法
 
 * `settings.yml` -> `MiniMessage.Text: true` 开启后, 频道文件中的 `text` 将使用 MiniMessage 解析
-* `/trchat tellmini <玩家> <消息>` 可单独向玩家发送 MiniMessage 消息 (玩家为`*`时向所有在线玩家广播)
+* 解析时兼容旧颜色格式: `&a` / `§a` / `&#RRGGBB` / `&x&R&R&G&G&B&B` 会自动转换为 MiniMessage 标签; 未知标签保留为文本而不是报错
+* 拥有 `trchat.minimessage` 权限的玩家可以在聊天消息中使用 MiniMessage 标签; 没有该权限时不受影响
+* `/trchat tellmini <玩家> <消息>` 使用纯 MiniMessage 解析, 不转换旧颜色格式 (玩家为`*`时向所有在线玩家广播)
 
 ## special-chars.yml
 
