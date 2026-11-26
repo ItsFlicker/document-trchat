@@ -3,6 +3,8 @@
 ## VERSION 2.0
 - #### 2.6.1 (2026.11.26)
   - 修复 #572: 修正 Velocity 平台检测, 避免其他插件 shade Bungee API (如 Snap) 时将 Velocity 误判为 Bungee 导致启动报错
+  - 修复 #522: 频道命令只在开服时注册, reload 不再注册或注销命令, 避免 Paper 异步命令构建时的 ConcurrentModificationException
+    - 修改频道 `Bindings.Command` 后需要重启整个服务端才能生效
 
 - #### 2.6.0 (2026.11.26)
   - 修复 #52: `filter.yml` 的 `WhiteList` 现已生效, 白名单短语内的字符不会被敏感词替换; 词库中包含 `Ignored-Punctuations` 里的符号时也能正常命中 (如 `@$$`)

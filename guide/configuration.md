@@ -49,6 +49,10 @@ Options:
 Channel:
   Default: 'Normal' # 改为Global即可全局跨服聊天
 
+::: warning
+频道 `Bindings.Command` 只在开服时注册一次。修改命令配置后需要**重启整个服务端**才能生效，`/trchat reload` 不会注册新命令，也不会注销已有命令。
+:::
+
 # 数据库
 Database:
   # 数据库类型 (SQLite,SQL,POSTGRESQL)
