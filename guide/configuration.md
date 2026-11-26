@@ -173,7 +173,8 @@ MiniMessage:
 MiniMessage 是 Adventure 提供的富文本格式, 支持更丰富的颜色、渐变、装饰等语法
 
 * `settings.yml` -> `MiniMessage.Text: true` 开启后, 频道文件中的 `text` 将使用 MiniMessage 解析
-* 解析时兼容旧颜色格式: `&a` / `§a` / `&#RRGGBB` / `&x&R&R&G&G&B&B` 会自动转换为 MiniMessage 标签; 未知标签保留为文本而不是报错
+* 解析时兼容旧颜色格式: `&a` / `§a` / `&#RRGGBB` / `&{#RRGGBB}` / `&x&R&R&G&G&B&B` 会自动转换为 MiniMessage 标签; `<r>` / `<rainbow#5>` / `<g:#fff:#000>` 会转为 MiniMessage 原生 `<rainbow>` / `<gradient>` 语法
+* MiniMessage 模式下 TrChat 渐变/彩虹的速度与循环参数会被忽略 (MiniMessage 原生标签不支持); 未知标签保留为文本而不是报错
 * 拥有 `trchat.minimessage` 权限的玩家可以在聊天消息中使用 MiniMessage 标签; 没有该权限时不受影响
 * `/trchat tellmini <玩家> <消息>` 使用纯 MiniMessage 解析, 不转换旧颜色格式 (玩家为`*`时向所有在线玩家广播)
 
