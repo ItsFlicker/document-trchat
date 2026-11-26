@@ -1,6 +1,16 @@
 # 更新日志
 
 ## VERSION 2.0
+- #### 2.6.0 (2026.11.26)
+  - 修复 #52: `filter.yml` 的 `WhiteList` 现已生效, 白名单短语内的字符不会被敏感词替换; 词库中包含 `Ignored-Punctuations` 里的符号时也能正常命中 (如 `@$$`)
+  - 新增 #323: 支持按来源子服接收跨服消息
+    - 新增 `Options.Server-Name` (本服名称, 留空则使用 `server-port`)
+    - 新增 `Options.Receive-Server-Permission` (默认 `false`, 开启后需要 `<前缀><来源>` 权限才能接收其他子服消息)
+    - 新增 `Options.Server-Permission-Prefix` (默认 `trchat.server.`, 可自定义)
+    - 原有的频道 `Listen-Permission` 仍然生效, 两者需同时满足; 来源子服自身的消息不受该权限限制
+  - 重构跨服消息协议: 改为带版本号的具名字段格式, 保留旧格式兼容; 修复分包重组的丢包/重复包校验与缓存清理
+  - **注意**: 跨服消息协议已变更, 请务必将群组端与所有子服同时更新至 2.6.0
+
 - #### 2.5.2 (2026.9.3)
   - 完善反刷屏
   - `Anti-Repeat` 新增 `Compare-All` 选项: 为 `true` 时对一个周期内的所有消息进行相似度检测 (更严格), 为 `false` 时仅检测相邻两条消息
