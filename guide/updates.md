@@ -7,6 +7,7 @@
     - 修改频道 `Bindings.Command` 后需要重启整个服务端才能生效
   - 修复 #536: MiniMessage 解析兼容旧颜色格式 (`&a` / `§a` / `&#RRGGBB` / `&x&...`), 未知标签不再报错
     - 新增 `trchat.minimessage` 权限: 拥有该权限的玩家可在聊天消息中使用 MiniMessage 标签
+  - 新增 #513: `filter.yml` 增加 `Normalize-Fancy-Text` 选项 (默认 `false`), 开启后花体 Unicode 与全角字母会归一化后再匹配敏感词, 显示文本保持原样
 
 - #### 2.6.0 (2026.11.26)
   - 修复 #52: `filter.yml` 的 `WhiteList` 现已生效, 白名单短语内的字符不会被敏感词替换; 词库中包含 `Ignored-Punctuations` 里的符号时也能正常命中 (如 `@$$`)
