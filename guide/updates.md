@@ -6,6 +6,8 @@
   - 新增 Velocity 双服端到端测试: 覆盖跨服广播、来源子服权限过滤与跨服私聊
   - 恢复玩家消息中的 ItemsAdder 字体表情占位符替换调用 (此前只在频道模板上调用, 玩家输入不会经过 IA)
   - 新增可选 ItemsAdder 端到端测试: 本地 IA + ProtocolLib 加载、表情消息送达与组件异常检查
+  - 修复 #420: 组件 JSON 中的非法 `color: "reset"` 在发送给玩家时会抛出 `Invalid color name: reset`, 现已在组件转换与跨服接收边界规范化
+    - 该字段来自旧版组件或 ItemsAdder 字体表情替换; 移除后表情之后的文本也能继续继承频道颜色 (#225 相关, 仍需更多环境验证)
 
 - #### 2.6.1 (2026.11.28)
   - 修复 #522: 频道命令只在开服时注册, reload 不再注册或注销命令, 避免 Paper 异步命令构建时的 ConcurrentModificationException
