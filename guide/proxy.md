@@ -23,6 +23,19 @@ Options:
 必须确保子服与群组端安装了**同一版本**的TrChat
 :::
 
+::: tip Folia 子服
+Folia (以及 Lophine 这类分支端) 可以正常收发跨服消息, 自 2.6.3 起有真实 Folia 端到端测试覆盖。
+
+Folia 没有整服 `/reload` 命令; 改配置请用 `/trchat reload`, 频道 `Bindings.Command` 的改动仍需重启服务端。
+
+如果启动日志出现「当前无跨服支持」, 说明插件没有自动识别到群组端。稳定做法是直接指定类型, 不要依赖 `AUTO`:
+
+```yaml
+Options:
+  Proxy: true   # 或 BUNGEE / VELOCITY
+```
+:::
+
 ::: tip 子服版本不一致时
 各子服可以是不同的 Minecraft 版本 (如 1.8 + 1.16 + 1.21)。TrChat 会在收到跨服消息时按两端版本处理
 `[i]` 这类展示物品的悬停: 版本差距过大时只保留物品名文本, 不再附带悬停, 避免旧客户端解析失败被踢下线。
